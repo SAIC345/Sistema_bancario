@@ -1,0 +1,12 @@
+.env
+
+*.env
+
+traget/
+
+*.class
+*.jar
+hs_err_pid*
+replay_pid*
+
+.vscode/
