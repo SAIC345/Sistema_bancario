@@ -5,11 +5,11 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class Cuenta {
 
-    int numeroCuenta;
-    BigDecimal saldo = BigDecimal.ZERO;
+    private int numeroCuenta;
+    private BigDecimal saldo = BigDecimal.ZERO;
 
     Cuenta(int numeroCuenta){
-        this.numeroCuenta = numeroCuenta;
+        this.numeroCuenta = generarNumeroCuenta();
     }
     
     public BigDecimal obtenerSaldo() {
@@ -19,7 +19,11 @@ public class Cuenta {
         return numeroCuenta;
     }
 
-    private int generarNumeroCuenta(){
+    public void setSaldo(BigDecimal saldo) {
+        this.saldo = saldo;
+    }
+
+    private static int generarNumeroCuenta(){
         int number = ThreadLocalRandom.current().nextInt(10);
         int numberAccount = 0;
         for (int i = 0; i < 11; i++) {

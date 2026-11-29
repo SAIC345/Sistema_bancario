@@ -2,18 +2,35 @@ package com.proyecto.Usuario;
 
 abstract public class Usuario {
 
+    protected int id;
     protected String nombre;
     protected String correo;
     protected String telefono;
     protected String contrasena;
+    protected boolean rol;
     protected int codigo;
 
-    protected Usuario(String nombre, String correo, String telefono, String contrasena, int codigo) {
+    protected Usuario(String nombre, String correo, String telefono, String contrasena, boolean rol,int codigo) {
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
         this.contrasena = contrasena;
+        this.rol = rol;
         this.codigo = codigo;
+    }
+
+    protected Usuario(int id, String nombre, String correo, String telefono, String contrasena, boolean rol,int codigo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.correo = correo;
+        this.telefono = telefono;
+        this.contrasena = contrasena;
+        this.rol = rol;
+        this.codigo = codigo;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String obtenerNombre() {
@@ -24,8 +41,16 @@ abstract public class Usuario {
         return this.correo;
     }
 
+    public String getTelefono() {
+        return telefono;
+    }
+
     public String obtenerContrasena() {
         return this.contrasena;
+    }
+
+    public boolean getRol(){
+        return this.rol;
     }
 
     public int obtenerCodigo() {
