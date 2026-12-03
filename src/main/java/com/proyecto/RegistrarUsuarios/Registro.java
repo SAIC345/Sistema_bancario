@@ -13,15 +13,15 @@ public class Registro {
         this.repositorioRegistro = repositorioRegistro;
     }
 
-    public void registrarCliente(Usuario nuevoUsuario) {
+    public boolean registrarCliente(Usuario nuevoUsuario) {
         usuarios = repositorioRegistro.leerUsuarios();
         for (String usuario : usuarios) {
             for (int i = 0; i < usuarios.size(); i++) {
                 if (usuario != usuarios.get(i)) {
-                    repositorioRegistro.insertarUsuario(nuevoUsuario);
-                    return;
+                    return repositorioRegistro.insertarUsuario(nuevoUsuario);
                 }
             }
         }
+        return false;
     }
 }

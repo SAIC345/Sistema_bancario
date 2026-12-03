@@ -8,25 +8,26 @@ abstract public class Usuario {
     protected String telefono;
     protected String contrasena;
     protected boolean rol;
-    protected int codigo;
 
-    protected Usuario(String nombre, String correo, String telefono, String contrasena, boolean rol,int codigo) {
+    protected Usuario() {
+
+    }
+
+    protected Usuario(String nombre, String correo, String telefono, String contrasena, boolean rol) {
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
         this.contrasena = contrasena;
         this.rol = rol;
-        this.codigo = codigo;
     }
 
-    protected Usuario(int id, String nombre, String correo, String telefono, String contrasena, boolean rol,int codigo) {
+    protected Usuario(int id, String nombre, String correo, String telefono, String contrasena, boolean rol) {
         this.id = id;
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
         this.contrasena = contrasena;
         this.rol = rol;
-        this.codigo = codigo;
     }
 
     public int getId() {
@@ -49,12 +50,8 @@ abstract public class Usuario {
         return this.contrasena;
     }
 
-    public boolean getRol(){
+    public boolean getRol() {
         return this.rol;
-    }
-
-    public int obtenerCodigo() {
-        return codigo;
     }
 
     public boolean validarNombre() {
