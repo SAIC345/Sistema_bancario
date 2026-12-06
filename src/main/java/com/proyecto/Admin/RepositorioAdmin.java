@@ -42,23 +42,26 @@ public class RepositorioAdmin implements IRepositorioAdmin {
     }
 
     public Cliente verCliente(int id) {
-        String query = "SELECT * FROM Usuarios WHERE ID_USUARIO=?";
+        String query = "SELECT * FROM USUARIOS WHERE ID_USUARIO=?";
+        Cliente cliente = new Cliente();
         try (Connection conexion = BaseDatosConexion.conexion()) {
             PreparedStatement pStatement = conexion.prepareStatement(query);
             pStatement.setInt(1, id);
             ResultSet rSet = pStatement.executeQuery();
-            Cliente cliente = new Cliente(rSet.getInt("ID_USUARIO"), rSet.getString("Nombre"),
-                    rSet.getString("Correo"), rSet.getString("Numero_telefonico"), rSet.getString("Contraseña"),
-                    rSet.getBoolean("Rol"));
+            while (rSet.next()) {
+                cliente = new Cliente(rSet.getInt("ID_USUARIO"), rSet.getString("Nombre"),
+                        rSet.getString("Correo"), rSet.getString("Numero_telefonico"), rSet.getString("Contraseña"),
+                        rSet.getBoolean("Rol"));
+            }
             return cliente;
         } catch (SQLException e) {
             e.printStackTrace();
-            Cliente cliente = new Cliente();
             return cliente;
         }
     }
-    public boolean eliminarCliente(int id){
-        String query = "DELETE FROM Usuarios WHERE ID_USUARIO=?";
+
+    public boolean eliminarCliente(int id) {
+        String query = "DELETE FROM USUARIOS WHERE ID_USUARIO=?";
         try (Connection conexion = BaseDatosConexion.conexion()) {
             PreparedStatement pStatement = conexion.prepareStatement(query);
             pStatement.setInt(1, id);
