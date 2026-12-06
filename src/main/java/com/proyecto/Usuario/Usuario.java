@@ -14,10 +14,10 @@ abstract public class Usuario {
     }
 
     protected Usuario(String nombre, String correo, String telefono, String contrasena, boolean rol) {
-        this.nombre = nombre;
-        this.correo = correo;
-        this.telefono = telefono;
-        this.contrasena = contrasena;
+        this.nombre = validarNombre(nombre);
+        this.correo = validarCorreo(correo);
+        this.telefono = validarTelefono(telefono);
+        this.contrasena = validarContrasena(contrasena);
         this.rol = rol;
     }
 
@@ -54,44 +54,36 @@ abstract public class Usuario {
         return this.rol;
     }
 
-    public boolean validarNombre() {
-        boolean esValido = false;
+    public String validarNombre(String nombre) {
         String exRegValidarNombre = "^[\\p{L}]+(?:[ '\\-\\.][\\p{L}]+)*$";
-        if (!(this.nombre.matches(exRegValidarNombre))) {
+        if (!(nombre.matches(exRegValidarNombre))) {
             // Alert
         }
-        esValido = true;
-        return esValido;
+        return nombre;
     }
 
-    public boolean validarCorreo() {
-        boolean esValido = false;
+    public String validarCorreo(String correo) {
         String exRegValiarCorreo = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
-        if (!(this.correo.matches(exRegValiarCorreo))) {
+        if (!(correo.matches(exRegValiarCorreo))) {
             // Alert
         }
-        esValido = true;
-        return esValido;
+        return correo;
     }
 
-    public boolean validarTelefono() {
-        boolean esValido = false;
+    public String validarTelefono(String telefono) {
         String exRegValidarTelefono = "^\\d{3}[\\s-]?\\d{3}[\\s-]?\\d{4}$";
         if (!(this.telefono.matches(exRegValidarTelefono))) {
             // Alert
         }
-        esValido = true;
-        return esValido;
+        return telefono;
     }
 
-    public boolean validarContrasena() {
-        boolean esValido = false;
+    public String validarContrasena(String contrasena) {
         String exRegValidarContrasena = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[\\W_]).{8,64}$";
         if (!(this.contrasena.matches(exRegValidarContrasena))) {
             // Alert
         }
-        esValido = true;
-        return esValido;
+        return contrasena;
     }
 
 }
