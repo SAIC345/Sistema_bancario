@@ -17,7 +17,7 @@ public class Registro {
         usuarios = repositorioRegistro.leerUsuarios();
         for (String usuario : usuarios) {
             for (int i = 0; i < usuarios.size(); i++) {
-                if (usuario != usuarios.get(i)) {
+                if (!(usuario.equals(usuarios.get(i)))) {
                     return repositorioRegistro.insertarUsuario(nuevoUsuario);
                 }
             }
