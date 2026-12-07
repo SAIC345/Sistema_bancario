@@ -21,12 +21,11 @@ abstract public class Usuario {
         this.rol = rol;
     }
 
-    protected Usuario(int id, String nombre, String correo, String telefono, String contrasena, boolean rol) {
+    protected Usuario(int id, String nombre, String correo, String telefono, boolean rol) {
         this.id = id;
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
-        this.contrasena = contrasena;
         this.rol = rol;
     }
 
