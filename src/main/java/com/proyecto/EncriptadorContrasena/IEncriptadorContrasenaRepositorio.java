@@ -1,5 +1,7 @@
 package com.proyecto.EncriptadorContrasena;
 
+import com.proyecto.InicioSesion.InicioSesion;
+
 public interface IEncriptadorContrasenaRepositorio {
-    public String leerContrasena();
+    public String obtenerContrasena(InicioSesion inicioSesion);
 }

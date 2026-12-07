@@ -6,22 +6,24 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import com.proyecto.BaseDatos.BaseDatosConexion;
+import com.proyecto.InicioSesion.InicioSesion;
 
 public class EncriptadorContrasenaRepositorio implements IEncriptadorContrasenaRepositorio {
 
-    public String leerContrasena(){
-        String query = "SELECT Contraseña FROM Usuarios WHERE Correo = ?";
-        String contrasena = ""; 
+    public String obtenerContrasena(InicioSesion inicioSesion) {
+        String query = "SELECT Contraseña FROM USUARIOS WHERE Correo=?";
+        String contrasena = "";
         try (Connection conexion = BaseDatosConexion.conexion()) {
             PreparedStatement pStatement = conexion.prepareStatement(query);
+            pStatement.setString(1, inicioSesion.getCorreo());
             ResultSet rSet = pStatement.executeQuery();
-            while (rSet.next()) {
+            if (rSet.next()) {
                 contrasena = rSet.getString("Contraseña");
             }
             return contrasena;
         } catch (SQLException e) {
             e.printStackTrace();
-            return contrasena = null;
+            return contrasena;
         }
     }
 }

@@ -14,13 +14,14 @@ public class EncriptadorContrasena {
         return hashedContrasena;
     }
 
-    public void verificarContrasena(String contrasena) {
-        String hashedContrasena = BCrypt.hashpw(contrasena, BCrypt.gensalt(10));
-        String contrasenaGuardada = repositorioEncriptadorContrasena.leerContrasena();
+    public boolean verificarContrasena(String contrasena) {
+        String contrasenaGuardada = repositorioEncriptadorContrasena.obtenerContrasena(null);
+        boolean hashedContrasena = BCrypt.checkpw(contrasena, contrasenaGuardada);
 
-        if(hashedContrasena != contrasenaGuardada){
-            //Alert contraseña equivocada
+        if(!hashedContrasena){
+            //alerta contraseña incorrecta
         }
-        //Alert Inicio sesion exitoso
+
+        return hashedContrasena;
     }
 }
