@@ -5,6 +5,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.proyecto.BaseDatos.BaseDatosConexion;
 
@@ -79,6 +81,43 @@ public class CuentaRepositorio implements ICuentaRepositorio{
         } catch (SQLException e) {
             e.printStackTrace();
             return saldo;
+        }
+    }
+
+    public List<Movimientos> movimientos(int idCuenta){
+        List<Movimientos> movimientos = new ArrayList<Movimientos>();
+        String query = "SELECT D.Fecha_deposito AS Fecha, \n" + //
+                        "    D.Monto AS Monto, \n" + //
+                        "    C.Numero_cuenta AS Destinatario, \n" + //
+                        "\t'DEPOSITO' AS Tipo\n" + //
+                        "FROM DEPOSITOS D \n" + //
+                        "INNER JOIN CUENTAS C\n" + //
+                        "ON D.ID_CUENTA=C.ID_CUENTA \n" + //
+                        "WHERE D.ID_CUENTA=?;\n" + //
+                        "\n" + //
+                        "UNION ALL \n" + //
+                        "\n" + //
+                        "SELECT T.Fecha_Transferencia,\n" + //
+                        "\tT.Monto,\n" + //
+                        "\tC.Numero_cuenta,\n" + //
+                        "\t'TRANSFERENCIA'\n" + //
+                        "FROM TRANSFERENCIAS T\n" + //
+                        "INNER JOIN CUENTAS C\n" + //
+                        "ON T.ID_CUENTA_DESTINO=C.ID_CUENTA\n" + //
+                        "WHERE T.ID_CUENTA_ORIGEN=?";
+        try (Connection conexion = BaseDatosConexion.conexion()) {
+            PreparedStatement pStatement = conexion.prepareStatement(query);
+            pStatement.setInt(1, idCuenta);
+            pStatement.setInt(2, idCuenta);
+            ResultSet rSet = pStatement.executeQuery();
+            while (rSet.next()) {
+                Movimientos movimiento = new Movimientos(rSet.getString("Fecha"), rSet.getString("Tipo"), rSet.getBigDecimal("Monto"), rSet.getString("Destinatario"));
+                movimientos.add(movimiento);
+            }
+            return movimientos;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return movimientos;
         }
     }
 

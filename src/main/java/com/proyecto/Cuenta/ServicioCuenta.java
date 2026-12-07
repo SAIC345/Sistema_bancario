@@ -1,5 +1,7 @@
 package com.proyecto.Cuenta;
 
+import java.util.List;
+
 public class ServicioCuenta {
     private final ICuentaRepositorio cuentaRepositorio;
 
@@ -17,6 +19,10 @@ public class ServicioCuenta {
             numeroCuenta = cuenta.generarNumeroCuenta();
         }while(cuentaRepositorio.existeNumeroCuenta(numeroCuenta));
         cuenta.setNumeroCuenta(numeroCuenta);
+    }
+
+    public List<Movimientos> movimientos(int idCuenta){
+        return cuentaRepositorio.movimientos(idCuenta);
     }
 
 }
