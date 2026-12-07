@@ -15,8 +15,8 @@ public class Cliente extends Usuario {
         super(nombre, correo, telefono, contrasena, rol);
     }
 
-    public Cliente(int id, String nombre, String correo, String telefono, String contrasena, boolean rol) {
-        super(id, nombre, correo, telefono, contrasena, rol);
+    public Cliente(int id, String nombre, String correo, String telefono, boolean rol) {
+        super(id, nombre, correo, telefono, rol);
     }
 
     public Cuenta obtenerDetallesCuenta() {
