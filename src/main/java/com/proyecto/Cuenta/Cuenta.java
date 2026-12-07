@@ -3,6 +3,8 @@ package com.proyecto.Cuenta;
 import java.math.BigDecimal;
 import java.util.concurrent.ThreadLocalRandom;
 
+record Movimientos(String fecha, String tipo, BigDecimal monto, String destinatario) {}
+
 public class Cuenta {
 
     private int idCuenta;
