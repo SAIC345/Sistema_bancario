@@ -17,7 +17,4 @@ public class ServicioCliente {
         String[] movimientos= {};
         return movimientos;
     }
-    public void eliminarCuenta(){
-        
-    }
 }

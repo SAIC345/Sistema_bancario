@@ -13,17 +13,4 @@ public class RepositorioCliente implements IRepositorioCliente {
     public void crear(Cliente nuevoCliente) {
         registro.registrarCliente(nuevoCliente);
     }
-
-    public void actualizar() {
-
-    }
-
-    public void eleminar() {
-
-    }
-
-    public String[] movimientos() {
-        String[] movimientos = {};
-        return movimientos;
-    }
 }
