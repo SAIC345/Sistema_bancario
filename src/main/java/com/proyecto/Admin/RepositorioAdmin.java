@@ -29,9 +29,7 @@ public class RepositorioAdmin implements IRepositorioAdmin {
             PreparedStatement pStatement = conexion.prepareStatement(query);
             ResultSet rSet = pStatement.executeQuery();
             while (rSet.next()) {
-                Cliente cliente = new Cliente(rSet.getInt("ID_USUARIO"), rSet.getString("Nombre"),
-                        rSet.getString("Correo"), rSet.getString("Numero_telefonico"), rSet.getString("Contraseña"),
-                        rSet.getBoolean("Rol"));
+                Cliente cliente = new Cliente(rSet.getInt("ID_USUARIO"), rSet.getString("Nombre"), rSet.getString("Correo"), rSet.getString("Numero_telefonico"), rSet.getBoolean("Rol"));
                 clientes.add(cliente);
             }
             return clientes;
@@ -49,9 +47,7 @@ public class RepositorioAdmin implements IRepositorioAdmin {
             pStatement.setInt(1, id);
             ResultSet rSet = pStatement.executeQuery();
             while (rSet.next()) {
-                cliente = new Cliente(rSet.getInt("ID_USUARIO"), rSet.getString("Nombre"),
-                        rSet.getString("Correo"), rSet.getString("Numero_telefonico"), rSet.getString("Contraseña"),
-                        rSet.getBoolean("Rol"));
+                cliente = new Cliente(rSet.getInt("ID_USUARIO"), rSet.getString("Nombre"), rSet.getString("Correo"), rSet.getString("Numero_telefonico"), rSet.getBoolean("Rol"));
             }
             return cliente;
         } catch (SQLException e) {
